@@ -17,14 +17,18 @@ npm run dev:sample
 
 Open http://127.0.0.1:5180. Sample mode needs no key and shows a made-up report, labelled as a sample.
 
-### Real reports
+### Real reports: paste your own API key
+
+**No API key comes with this project. You need to add your own.** A free Tavily key is enough.
 
 1. Copy `.env.example` to `.env` (skip this if `.env` exists).
-2. Fill in one key (`npm run set-key` asks for a Tavily key and saves it for you):
+2. Paste your own key after the `=` sign for one of these. Or run `npm run set-key`, which asks for your Tavily key and saves it for you:
    - `TAVILY_API_KEY` from https://app.tavily.com (free plan, no card)
    - or `GEMINI_API_KEY` from https://aistudio.google.com/apikey
    - or `ANTHROPIC_API_KEY` from https://platform.claude.com
 3. Run `npm run dev`. The terminal says which AI is in use. Restart after changing `.env`.
+
+Keep your key private. `.env` is ignored by git, so never put a key in `.env.example` or any other file.
 
 **Tavily credits.** The free plan has 1,000 credits a month and stops when they run out. A `mini` report uses 4 to 110 credits, and the same test idea took 43 credits before the research was shortened and 31 after, so expect roughly 30 reports a month. The research prompt in `server/ai/prompts.ts` and `output_length` in `server/ai/tavily.ts` control this. Tavily searches and writes the report itself, with no other AI. The app sends it the text of PDF, Word, PowerPoint, Excel, CSV and text files. It can't read images, so the form refuses them, and pictures or scanned pages inside a PDF are not read.
 
