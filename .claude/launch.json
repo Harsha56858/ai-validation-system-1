@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "validator", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 5180 },
+    { "name": "validator-sample", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev:sample"], "port": 5180 }
+  ]
+}
